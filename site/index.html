@@ -64,6 +64,24 @@
   .hero h1 { font-family: "Libre Franklin", "Helvetica Neue", Arial, sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 13.5cqi, 96px); line-height: .92; letter-spacing: -0.03em; overflow-wrap: normal; word-break: normal; hyphens: none; text-wrap: balance; }
   main > section:not(.hero):not(#how) { height: auto; min-height: 0; padding-block: clamp(48px, 6vw, 88px); }
   main > section:not(.hero):not(#how) > * { height: auto; }
+  .hero__marquee { display: none; }
+  @media (min-width: 1024px) {
+    .hero { position: relative; overflow: hidden; }
+    .hero__grid { align-items: stretch; min-height: calc(100svh - 72px - 2 * var(--s-6)); }
+    .hero__text { display: flex; flex-direction: column; justify-content: flex-end; }
+    .hero h1 { font-size: clamp(40px, 11cqi, 88px); }
+    .hero .hero__grid > .hero__text { align-self: stretch; padding-bottom: var(--s-2); }
+    .hero__media { position: relative; z-index: 2; align-self: stretch; }
+    .hero__media img { max-height: none; }
+    .hero__media img { box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
+    .hero__marquee { display: block; position: absolute; z-index: 0; left: 0; right: 0; top: clamp(96px, 12vh, 140px); height: clamp(150px, 22vh, 220px); overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .hero__track { display: flex; gap: var(--gutter); height: 100%; width: max-content; animation: hero-mq 60s linear infinite; }
+    .hero__track img { height: 100%; width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-md); opacity: .55; filter: saturate(.7); }
+    @keyframes hero-mq { to { transform: translateX(calc(-50% - var(--gutter) / 2)); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero__track { animation: none; } }
+  @media (max-height: 799px) { .hero__marquee { display: none !important; } }
   .hero .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
 </style>
 </head>
@@ -99,6 +117,7 @@
 
 <main id="top">
   <section class="hero hero--split ground-inverse" data-enter aria-labelledby="hero-h">
+    <div class="hero__marquee" aria-hidden="true"><div class="hero__track"><img src="assets/img/photo-f202190599-720.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f38690209-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f202756899-720.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f8877205-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f199249885-720.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f154916937-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f8080761-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f202190599-720.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f38690209-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f202756899-720.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f8877205-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f199249885-720.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f154916937-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"><img src="assets/img/photo-f8080761-960.jpg" alt="" width="320" height="213" loading="lazy" decoding="async"></div></div>
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-6">
         <h1 id="hero-h">Robert Meza, campaign and policy strategist</h1>
