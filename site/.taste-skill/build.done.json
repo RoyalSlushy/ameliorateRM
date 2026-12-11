@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "campaign strategy and policy consulting",
+ "primary": "Start a conversation",
+ "rounds": 3,
+ "start": "2026-12-11T22:43:46.178Z",
+ "by": "gate.mjs --start"
+}

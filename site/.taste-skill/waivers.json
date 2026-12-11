@@ -1,0 +1,4 @@
+[
+  {"check": "copy-fact", "target": "h1#hero-h", "reason": "The brief gives no number, price, date or place for Robert yet; the hero names his four services instead of inventing a figure. Add his city or a verified figure once approved."},
+  {"check": "same-action", "target": "Start a conversation", "reason": "One look per ground: navy fill on the warm neutral ground, the brief's deep gold on the navy footer (the inverse action token). Navy on navy would fail contrast, and the brief asks for gold as the accent."}
+]
