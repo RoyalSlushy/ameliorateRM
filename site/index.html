@@ -81,7 +81,8 @@
     @keyframes hero-mq { to { transform: translateX(calc(-50% - var(--gutter) / 2)); } }
   }
   @media (prefers-reduced-motion: reduce) { .hero__track { animation: none; } }
-  @media (max-height: 799px) { .hero__marquee { display: none !important; } }
+  .hero__marquee { height: var(--mq-h, 200px) !important; }
+  .hero__marquee.is-off { display: none !important; }
   .hero .btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); }
 </style>
 </head>
@@ -124,9 +125,9 @@
         <p class="hero__lead">Robert works on four things: campaign strategy, policy consulting, coalition building and speaking. In each, the job is getting the people an issue depends on into one room.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#start">Start a conversation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#services">See services</a></div>
       </div>
-      <!-- CLIENT FILE hero: assets/client/robert-portrait.jpg (an approved portrait or documentary photograph, 4:5 or taller); stand-in: a state capitol's upper hall -->
+      <!-- hero: client portrait supplied by the user -->
       <div class="hero__media span-6 start-7">
-        <img src="assets/img/photo-f30916744-1920.webp" srcset="assets/img/photo-f30916744-960.jpg 960w, assets/img/photo-f30916744-1280.webp 1280w, assets/img/photo-f30916744-1920.webp 1920w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 100vw, 75vw" width="1920" height="1280" alt="The marble staircase and gilded arches of a state capitol's upper hall" style="--ly-pos: 50% 50%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="state capitol interior">
+        <img src="assets/client/robert-portrait.webp" srcset="assets/client/robert-portrait-800.jpg 800w, assets/client/robert-portrait.webp 1343w" sizes="(max-width: 1023px) 100vw, 50vw" width="1343" height="1171" alt="Portrait of Robert Meza in a navy suit" style="--ly-pos: 50% 20%" fetchpriority="high" decoding="async" data-source="client">
       </div>
     </div></div>
   </section>
@@ -279,5 +280,11 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+(()=>{const m=document.querySelector('.hero__marquee'),h=document.querySelector('.hero h1');if(!m||!h)return;
+const fit=()=>{m.classList.remove('is-off');const top=m.getBoundingClientRect().top,ht=h.getBoundingClientRect().top-top-24;
+if(ht<140){m.classList.add('is-off');return}m.style.setProperty('--mq-h',Math.min(ht,420)+'px')};
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
+</script>
 </body>
 </html>
