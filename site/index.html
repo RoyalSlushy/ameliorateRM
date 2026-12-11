@@ -48,11 +48,14 @@
 <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <!-- page CSS: inside visuals only -->
 <style>
-  #mission .wall { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: var(--s-7); }
-  #mission .wall img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  #mission .wall { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: var(--s-7); }
+  #mission .wall img { border-radius: var(--r-md); display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
   @media (max-width: 639px) { #mission .wall { grid-template-columns: 1fr; } #reel .frame { aspect-ratio: 4 / 5; height: auto; } }
   @media (min-width: 640px) and (max-width: 1023px) { #mission .wall img { aspect-ratio: 4 / 5; } #reel .frame { aspect-ratio: 1 / 1; height: auto; } }
   #start .wall { margin-top: var(--s-7); }
+  #start .form { align-items: start; }
+  #start .wall { overflow: hidden; border-radius: var(--r-md); line-height: 0; }
+  #start .wall img { display: block; width: 100%; height: auto; }
   #start .wall img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
   #services .frame { aspect-ratio: 1 / 1; }
   #reel .frame { --ratio: 56.25%; }
