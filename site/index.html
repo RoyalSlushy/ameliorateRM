@@ -85,11 +85,15 @@
   @media (prefers-reduced-motion: reduce) { .hero__track { animation: none; } }
   .hero__marquee { height: var(--mq-h, 200px) !important; }
   .hero__marquee.is-off { display: none !important; }
-  #approach, #start { position: relative; overflow: hidden; }
+  main { overflow-x: clip; }
+  main > section > .wrap { position: relative; z-index: 1; }
+  main > .hero { position: relative; z-index: 1; background: transparent; }
+  #approach { position: relative; }
+  #start { position: relative; overflow: hidden; }
   #approach > .wrap, #start > .wrap { position: relative; z-index: 1; }
   .approach__art, .start__art { position: absolute; z-index: 0; pointer-events: none; }
-  .approach__art { right: 2vw; top: 50%; width: min(32vw, 460px); translate: 0 -50%; opacity: .85; }
-  #approach .mo-wh__text { max-width: 62%; }
+  .approach__art { right: -12vw; top: 50%; width: min(58vw, 820px); translate: 0 -50%; opacity: .8; }
+  #approach .mo-wh__text { max-width: 58%; }
   .ab-ring { fill: none; stroke: color-mix(in oklab, var(--p-ink) 12%, transparent); stroke-width: 1; stroke-dasharray: 2 6; }
   .ab-orbit { transform-origin: 300px 300px; animation: ab-spin var(--d) linear infinite; animation-direction: normal; }
   .ab-orbit[style*="--dir:-1"] { animation-direction: reverse; }
@@ -305,7 +309,7 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script>
 (()=>{const m=document.querySelector('.hero__marquee'),h=document.querySelector('.hero h1');if(!m||!h)return;
-const fit=()=>{m.classList.remove('is-off');const top=m.getBoundingClientRect().top,ht=h.getBoundingClientRect().top-top-24;
+const fit=()=>{m.classList.remove('is-off');const top=m.getBoundingClientRect().top,hd=document.querySelector('header'),gap=top-(hd?hd.getBoundingClientRect().bottom:0),ht=h.getBoundingClientRect().top-top-gap;
 if(ht<140){m.classList.add('is-off');return}m.style.setProperty('--mq-h',Math.min(ht,420)+'px')};
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
 </script>
